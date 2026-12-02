@@ -1,0 +1,188 @@
+{
+  "schemaVersion": "1.0",
+  "provider": {
+    "id": "kiyora",
+    "name": "Kiyora（キヨラ）家事サポート",
+    "shortName": "Kiyora",
+    "tagline": "暮らしに、ひなたの余白を。",
+    "area": "架空エリア（授業用）",
+    "fictional": true
+  },
+  "currency": "JPY",
+  "taxIncluded": true,
+  "fictional": true,
+  "notice": "授業用の架空サービスです。料金・空き状況はすべてダミーデータです。",
+  "generatedAt": "2026-12-02T06:10:54.513Z",
+  "categories": {
+    "cleaning": "おそうじ",
+    "cooking": "お料理",
+    "laundry": "お洗濯",
+    "organizing": "整理収納",
+    "special": "スペシャル"
+  },
+  "plans": [
+    {
+      "id": "spot",
+      "label": "単発（スポット）",
+      "description": "1回からお気軽に",
+      "rate": 0
+    },
+    {
+      "id": "regular",
+      "label": "定期（月2回〜）",
+      "description": "続けるほどおトク",
+      "rate": -0.07
+    }
+  ],
+  "services": [
+    {
+      "id": "standard",
+      "name": "日常おそうじ",
+      "category": "cleaning",
+      "icon": "sparkle",
+      "hourlyPrice": 3300,
+      "minHours": 2,
+      "maxHours": 8,
+      "defaultHours": 2,
+      "summary": "リビング・キッチン・床まわりを、毎日の暮らしに合わせてまんべんなく。",
+      "includes": [
+        "掃除機・拭き掃除",
+        "キッチン・シンクのお手入れ",
+        "トイレ・洗面台の掃除"
+      ],
+      "tags": [
+        "人気",
+        "はじめてさん向け"
+      ],
+      "unit": "hour",
+      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=standard"
+    },
+    {
+      "id": "waterworks",
+      "name": "水まわり集中おそうじ",
+      "category": "cleaning",
+      "icon": "drop",
+      "hourlyPrice": 4500,
+      "minHours": 2,
+      "maxHours": 8,
+      "defaultHours": 3,
+      "summary": "お風呂・キッチン・洗面・トイレのしつこい汚れを、ぴかっと集中ケア。",
+      "includes": [
+        "浴室のカビ・水垢",
+        "換気扇まわりの油汚れ",
+        "洗面・トイレの除菌"
+      ],
+      "tags": [
+        "リピート率No.1"
+      ],
+      "unit": "hour",
+      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=waterworks"
+    },
+    {
+      "id": "cooking",
+      "name": "作り置きごはん",
+      "category": "cooking",
+      "icon": "pot",
+      "hourlyPrice": 3800,
+      "minHours": 2,
+      "maxHours": 6,
+      "defaultHours": 3,
+      "summary": "平日のごはん支度をぐっとラクに。お好みに合わせて作り置きをご用意します。",
+      "includes": [
+        "献立のご相談",
+        "8〜12品の作り置き",
+        "キッチンの片付けまで"
+      ],
+      "tags": [
+        "食材費は別途"
+      ],
+      "unit": "hour",
+      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=cooking"
+    },
+    {
+      "id": "laundry",
+      "name": "お洗濯・アイロン",
+      "category": "laundry",
+      "icon": "shirt",
+      "hourlyPrice": 3000,
+      "minHours": 2,
+      "maxHours": 6,
+      "defaultHours": 2,
+      "summary": "洗う・干す・たたむ・アイロン。ふんわり仕上げて、クローゼットへ。",
+      "includes": [
+        "洗濯・乾燥・たたみ",
+        "シャツのアイロン",
+        "衣類の収納"
+      ],
+      "tags": [
+        "おうち時間を増やす"
+      ],
+      "unit": "hour",
+      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=laundry"
+    },
+    {
+      "id": "organize",
+      "name": "整理収納アドバイス",
+      "category": "organizing",
+      "icon": "box",
+      "hourlyPrice": 4200,
+      "minHours": 3,
+      "maxHours": 8,
+      "defaultHours": 3,
+      "summary": "モノの定位置を一緒に決めて、散らからない仕組みづくりをお手伝い。",
+      "includes": [
+        "収納プランのご提案",
+        "不用品の仕分けサポート",
+        "ラベリング・動線の見直し"
+      ],
+      "tags": [
+        "3時間〜"
+      ],
+      "unit": "hour",
+      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=organize"
+    },
+    {
+      "id": "yearend",
+      "name": "年末の大掃除パック",
+      "category": "special",
+      "icon": "star",
+      "hourlyPrice": 4800,
+      "minHours": 4,
+      "maxHours": 8,
+      "defaultHours": 4,
+      "summary": "窓・換気扇・水まわりまで。スタッフ2名体制で、新年を気持ちよく迎えます。",
+      "includes": [
+        "窓・サッシ・網戸",
+        "換気扇・コンロ",
+        "浴室・洗面・トイレ"
+      ],
+      "tags": [
+        "季節限定",
+        "2名体制"
+      ],
+      "unit": "hour",
+      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=yearend"
+    },
+    {
+      "id": "moveout",
+      "name": "お引っ越し前後のおそうじ",
+      "category": "special",
+      "icon": "home",
+      "hourlyPrice": 4600,
+      "minHours": 4,
+      "maxHours": 8,
+      "defaultHours": 4,
+      "summary": "退去前の仕上げも、入居前のリセットも。空っぽのお部屋をすみずみまで。",
+      "includes": [
+        "全室の床・壁・建具",
+        "水まわり・キッチン",
+        "ベランダ・玄関"
+      ],
+      "tags": [
+        "4時間〜"
+      ],
+      "unit": "hour",
+      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=moveout"
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>料金を比べる｜Kiyora 家事サポート（授業用デモ）</title>
+  <meta name="description" content="サービスと日付を選んで、料金・空き状況を比較。最安日もひと目でわかります。（授業用の架空サービス）">
+  <meta name="theme-color" content="#2c5a4c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-search">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div class="demo-bar" role="note">これは授業用に作った<strong>架空のサービス</strong>です。実際のお申し込み・料金のお支払いはできません。</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Kiyora トップへ">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V15a12 12 0 0 1 24 0v13z" fill="#2c5a4c"/><circle cx="16" cy="14" r="4.2" fill="#f7e3a6"/><path d="M16 5.5v2M16 20.5v2M7.5 14h2M22.5 14h2" stroke="#f7e3a6" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="brand-text"><span class="brand-name">Kiyora</span><span class="brand-sub">家事サポート</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="メインメニュー">
+        <a href="index.html#services">サービス</a>
+        <a href="index.html#price">料金のしくみ</a>
+        <a href="search.html" aria-current="page">料金を比べる</a>
+        <a href="developers.html">他サイト連携</a>
+        <a class="btn btn--small" href="search.html">予約する</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Compare</p>
+        <h1>料金を比べる</h1>
+        <p class="lead">サービスで比べる・日付で比べる。条件を変えると、料金と空き状況がすぐに切り替わります。</p>
+      </div>
+    </section>
+
+    <div class="container">
+      <form class="control-panel" id="search-form" autocomplete="off">
+        <label class="field"><span>サービス</span><select id="f-service"></select></label>
+        <label class="field"><span>ご利用日</span><input type="date" id="f-date" required></label>
+        <label class="field"><span>ご利用時間</span><select id="f-hours"></select></label>
+        <label class="field"><span>プラン</span><select id="f-plan"></select></label>
+      </form>
+
+      <div class="search-body">
+        <div class="results-col">
+          <div class="tabs" role="tablist" aria-label="比べ方">
+            <button class="tab is-active" role="tab" id="tab-services" aria-controls="panel-services" aria-selected="true" type="button">サービスで比べる<small>同じ日で</small></button>
+            <button class="tab" role="tab" id="tab-dates" aria-controls="panel-dates" aria-selected="false" type="button" tabindex="-1">日付で比べる<small>同じサービスで</small></button>
+          </div>
+
+          <!-- サービスで比べる -->
+          <section id="panel-services" class="tab-panel" role="tabpanel" aria-labelledby="tab-services">
+            <div class="toolbar">
+              <div class="chips" id="cat-chips" role="group" aria-label="カテゴリ"></div>
+              <label class="field field--inline"><span>並び替え</span>
+                <select id="f-sort">
+                  <option value="price">合計が安い順</option>
+                  <option value="hourly">1時間あたりが安い順</option>
+                  <option value="slots">空きが多い順</option>
+                </select>
+              </label>
+            </div>
+            <p class="result-meta" id="service-meta" aria-live="polite"></p>
+            <div class="result-list" id="service-results"></div>
+          </section>
+
+          <!-- 日付で比べる -->
+          <section id="panel-dates" class="tab-panel" role="tabpanel" aria-labelledby="tab-dates" hidden>
+            <div class="date-head">
+              <h2 id="dates-title">日付ごとの料金</h2>
+              <p class="result-meta" id="dates-meta"></p>
+            </div>
+            <div class="best-days" id="best-days"></div>
+            <div class="legend" aria-hidden="true">
+              <span><i class="lg lv1"></i>安い</span><span><i class="lg lv2"></i></span><span><i class="lg lv3"></i></span><span><i class="lg lv4"></i>高い</span><span><i class="lg lg-off"></i>満席・休業</span>
+            </div>
+            <div id="calendar" class="calendar"></div>
+          </section>
+        </div>
+
+        <aside class="summary" id="summary" aria-label="選択中の見積り" aria-live="polite"></aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="brand-name">Kiyora <span>家事サポート</span></p>
+        <p>暮らしに、ひなたの余白を。</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="index.html#services">サービス</a>
+        <a href="search.html">料金を比べる</a>
+        <a href="developers.html">他サイト連携ガイド</a>
+        <a href="api/v1/services.json">API（JSON）</a>
+      </nav>
+    </div>
+    <div class="container footer-note">
+      <p>※ このサイトは授業の課題として制作した<strong>架空のサービス</strong>です。実在の企業・団体・サービスとは関係ありません。</p>
+      <p>© <span id="year">2026</span> Kiyora (fictional). For classroom use only.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/kiyora-core.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/search.js"></script>
+</body>
+</html>

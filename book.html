@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ご予約｜Kiyora 家事サポート（授業用デモ）</title>
+  <meta name="description" content="Kiyora 家事サポートの予約フォーム（授業用の架空サービス・デモ）。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#2c5a4c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-book">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div class="demo-bar" role="note">これは授業用に作った<strong>架空のサービス</strong>です。実際のお申し込み・料金のお支払いはできません。</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Kiyora トップへ">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V15a12 12 0 0 1 24 0v13z" fill="#2c5a4c"/><circle cx="16" cy="14" r="4.2" fill="#f7e3a6"/><path d="M16 5.5v2M16 20.5v2M7.5 14h2M22.5 14h2" stroke="#f7e3a6" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="brand-text"><span class="brand-name">Kiyora</span><span class="brand-sub">家事サポート</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="メインメニュー">
+        <a href="index.html#services">サービス</a>
+        <a href="index.html#price">料金のしくみ</a>
+        <a href="search.html">料金を比べる</a>
+        <a href="developers.html">他サイト連携</a>
+        <a class="btn btn--small" href="search.html">予約する</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">Reservation</p>
+        <h1>ご予約</h1>
+        <p class="lead">ご希望の時間帯などを選んで、お申し込みください。</p>
+        <p class="ref-badge" id="ref-badge" hidden></p>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="alert alert--info">
+        <strong>デモ用フォームです。</strong>入力内容はどこにも送信・保存されません。本名・住所・連絡先などの実際の個人情報は入力しないでください。
+      </div>
+
+      <div class="search-body book-body">
+        <div class="results-col">
+          <form class="book-form" id="book-form" novalidate>
+            <fieldset>
+              <legend>1. ご希望の時間帯</legend>
+              <div class="slot-picker" id="slot-picker" role="radiogroup" aria-label="時間帯"></div>
+              <p class="field-error" id="err-slot" hidden>時間帯を選んでください。</p>
+            </fieldset>
+
+            <fieldset>
+              <legend>2. お客さま情報（ダミーでOK）</legend>
+              <div class="form-grid">
+                <label class="field"><span>お名前（ニックネーム可）</span><input type="text" id="b-name" maxlength="30" placeholder="例：ひなた" required></label>
+                <label class="field"><span>エリア</span>
+                  <select id="b-area">
+                    <option>なぎさ区</option><option>みどり区</option><option>つばめ区</option><option>ひなた区</option>
+                  </select>
+                </label>
+              </div>
+              <p class="field-error" id="err-name" hidden>お名前（ニックネーム）を入力してください。</p>
+              <label class="field"><span>ご要望・気になる場所（任意）</span><textarea id="b-note" rows="4" maxlength="300" placeholder="例：浴室のカビが気になります。ペットがいます。"></textarea></label>
+            </fieldset>
+
+            <label class="check">
+              <input type="checkbox" id="b-agree">
+              <span>授業用の架空サービスであり、実際の予約・お支払いは発生しないことを理解しました。</span>
+            </label>
+            <p class="field-error" id="err-agree" hidden>確認のチェックをお願いします。</p>
+
+            <button class="btn btn--block btn--large" type="submit" id="b-submit">予約を確定する（デモ）</button>
+          </form>
+
+          <div class="confirm" id="confirm" hidden tabindex="-1"></div>
+        </div>
+
+        <aside class="summary" id="summary" aria-label="ご予約内容" aria-live="polite"></aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="brand-name">Kiyora <span>家事サポート</span></p>
+        <p>暮らしに、ひなたの余白を。</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="index.html#services">サービス</a>
+        <a href="search.html">料金を比べる</a>
+        <a href="developers.html">他サイト連携ガイド</a>
+        <a href="api/v1/services.json">API（JSON）</a>
+      </nav>
+    </div>
+    <div class="container footer-note">
+      <p>※ このサイトは授業の課題として制作した<strong>架空のサービス</strong>です。実在の企業・団体・サービスとは関係ありません。</p>
+      <p>© <span id="year">2026</span> Kiyora (fictional). For classroom use only.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/kiyora-core.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/book.js"></script>
+</body>
+</html>

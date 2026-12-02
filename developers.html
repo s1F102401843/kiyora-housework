@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>他サイト連携ガイド｜Kiyora 家事サポート（授業用デモ）</title>
+  <meta name="description" content="比較サイトから日付・サービス・料金を取得するための、JSON API・JavaScriptライブラリ・予約リンクの使い方（授業用）。">
+  <meta name="theme-color" content="#2c5a4c">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body class="page-dev">
+  <a class="skip-link" href="#main">本文へスキップ</a>
+  <div class="demo-bar" role="note">これは授業用に作った<strong>架空のサービス</strong>です。料金・空き状況はすべてダミーデータです。</div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Kiyora トップへ">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 28V15a12 12 0 0 1 24 0v13z" fill="#2c5a4c"/><circle cx="16" cy="14" r="4.2" fill="#f7e3a6"/><path d="M16 5.5v2M16 20.5v2M7.5 14h2M22.5 14h2" stroke="#f7e3a6" stroke-width="1.5" stroke-linecap="round"/></svg>
+        <span class="brand-text"><span class="brand-name">Kiyora</span><span class="brand-sub">家事サポート</span></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
+      <nav id="site-nav" class="site-nav" aria-label="メインメニュー">
+        <a href="index.html#services">サービス</a>
+        <a href="index.html#price">料金のしくみ</a>
+        <a href="search.html">料金を比べる</a>
+        <a href="developers.html" aria-current="page">他サイト連携</a>
+        <a class="btn btn--small" href="search.html">予約する</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow">For comparison sites</p>
+        <h1>他サイト連携ガイド</h1>
+        <p class="lead">比較サイトから、<strong>日付・サービスの種類・価格</strong>を取得して並べて見せるための手引きです。<br>サーバーは不要。JavaScript と JSON だけで連携できます。</p>
+      </div>
+    </section>
+
+    <div class="container dev-layout">
+      <nav class="toc" aria-label="目次">
+        <p class="toc-title">目次</p>
+        <ol>
+          <li><a href="#overview">3つの連携方法</a></li>
+          <li><a href="#endpoints">JSONエンドポイント</a></li>
+          <li><a href="#schema">オファーのデータ形式</a></li>
+          <li><a href="#sdk">JavaScriptライブラリ</a></li>
+          <li><a href="#fetch">fetchで取得する</a></li>
+          <li><a href="#deeplink">予約リンク</a></li>
+          <li><a href="#playground">ライブデモ</a></li>
+          <li><a href="#compare-code">比較サイトの作り方</a></li>
+          <li><a href="#notes">注意とヒント</a></li>
+        </ol>
+      </nav>
+
+      <div class="dev-content">
+        <!-- 1 -->
+        <section id="overview" class="doc">
+          <h2>3つの連携方法</h2>
+          <p>このサイトの料金データは、次のどれでも取得できます。比較サイトの作り方に合わせて選んでください。</p>
+          <div class="method-grid">
+            <article class="method">
+              <div class="service-icon service-icon--sm"><span data-icon="code"></span></div>
+              <h3>A. JavaScriptライブラリ</h3>
+              <p><code>&lt;script&gt;</code>を1行読み込むだけ。<b>日付・サービス・時間・プラン</b>を渡すと、その場で見積りを計算します。条件を自由に変えて何度でも比較できます。</p>
+              <a class="link-arrow" href="#sdk">使い方<span data-icon="arrow"></span></a>
+            </article>
+            <article class="method">
+              <div class="service-icon service-icon--sm"><span data-icon="tag"></span></div>
+              <h3>B. JSON API</h3>
+              <p>サービス一覧・ルール・日付ごとの空き・<b>全サービス×全日付の標準オファー</b>を静的JSONで公開。<code>fetch</code>で取得します。</p>
+              <a class="link-arrow" href="#fetch">使い方<span data-icon="arrow"></span></a>
+            </article>
+            <article class="method">
+              <div class="service-icon service-icon--sm"><span data-icon="link"></span></div>
+              <h3>C. 予約リンク</h3>
+              <p>比較結果の「公式サイトで予約」ボタンから、<b>同じ条件のまま</b>このサイトの予約ページへ送れます（<code>?ref=</code>で流入元も表示）。</p>
+              <a class="link-arrow" href="#deeplink">使い方<span data-icon="arrow"></span></a>
+            </article>
+          </div>
+          <p class="note">ベースURL（この説明では <code class="base-url">…</code> と表記）は、公開したあなたのGitHub PagesのURLです。このページを開いているURLから自動で表示しています。</p>
+        </section>
+
+        <!-- 2 -->
+        <section id="endpoints" class="doc">
+          <h2>JSONエンドポイント</h2>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>URL</th><th>内容</th></tr></thead>
+              <tbody>
+                <tr><td><a href="api/v1/services.json"><code>/api/v1/services.json</code></a></td><td>サービス一覧（ID・名前・標準カテゴリ・1時間あたり税込価格・最低時間）、カテゴリ、プラン</td></tr>
+                <tr><td><a href="api/v1/rules.json"><code>/api/v1/rules.json</code></a></td><td>割増・割引ルール、シーズン料金、休業日、祝日一覧、計算式</td></tr>
+                <tr><td><a href="api/v1/calendar.json"><code>/api/v1/calendar.json</code></a></td><td>日付ごとの区分（平日/土日/祝日/休業）と、サービスごとの空き枠数</td></tr>
+                <tr><td><a href="api/v1/offers.json"><code>/api/v1/offers.json</code></a></td><td><b>比較サイト向けの本命。</b>各サービス × 各日付の見積り（標準時間・単発プラン）</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>すべて <code>GET</code> のみ・認証不要・CORS許可（GitHub Pages）です。通貨は <code>JPY</code>、金額はすべて<b>税込</b>です。</p>
+        </section>
+
+        <!-- 3 -->
+        <section id="schema" class="doc">
+          <h2>オファーのデータ形式</h2>
+          <p><code>Kiyora.quote()</code> の戻り値と、<code>offers.json</code> の各要素は同じ形式です。</p>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>フィールド</th><th>型</th><th>説明</th></tr></thead>
+              <tbody>
+                <tr><td><code>provider</code></td><td>string</td><td>事業者ID（<code>"kiyora"</code>）</td></tr>
+                <tr><td><code>serviceId</code> / <code>serviceName</code></td><td>string</td><td>サービスのIDと名前</td></tr>
+                <tr><td><code>category</code></td><td>string</td><td><b>標準カテゴリ</b>：<code>cleaning</code> <code>cooking</code> <code>laundry</code> <code>organizing</code> <code>special</code>（比較サイト間で揃えやすい）</td></tr>
+                <tr><td><code>date</code></td><td>string</td><td>利用日 <code>YYYY-MM-DD</code></td></tr>
+                <tr><td><code>dayType</code></td><td>string</td><td><code>weekday</code> / <code>weekend</code> / <code>holiday</code> / <code>closed</code></td></tr>
+                <tr><td><code>hours</code></td><td>number</td><td>計算に使った時間（最低・最大時間に補正済み）</td></tr>
+                <tr><td><code>plan</code></td><td>string</td><td><code>spot</code>（単発）/ <code>regular</code>（定期）</td></tr>
+                <tr><td><code>available</code></td><td>boolean</td><td>予約できるか。できない場合は <code>unavailableReason</code>（<code>soldout</code> / <code>closed</code> / <code>past</code>）</td></tr>
+                <tr><td><code>slotsLeft</code></td><td>number</td><td>その日の空き枠の合計（0〜9）</td></tr>
+                <tr><td><code>hourlyBase</code> / <code>baseAmount</code></td><td>number</td><td>1時間あたりの基本価格 / 基本料金（<code>hourlyBase × hours</code>）</td></tr>
+                <tr><td><code>adjustments</code></td><td>array</td><td>割増・割引の内訳 <code>[{ id, label, rate, amount }]</code>（<code>rate</code>はプラスが割増・マイナスが割引）</td></tr>
+                <tr><td><code>total</code></td><td>number</td><td><b>合計金額（税込・円）</b>＝ <code>baseAmount + Σ amount</code></td></tr>
+                <tr><td><code>effectiveHourly</code></td><td>number</td><td>1時間あたりの実質料金（<code>total ÷ hours</code>）</td></tr>
+                <tr><td><code>url</code></td><td>string</td><td>同じ条件で開く予約ページのURL</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4 -->
+        <section id="sdk" class="doc">
+          <h2>A. JavaScriptライブラリ</h2>
+          <p>HTMLに1行足せば、<code>window.Kiyora</code> が使えます。計算はブラウザ内で行われるので、日付や時間を変えても通信は不要です。</p>
+          <div id="code-sdk" class="code" data-lang="HTML / JavaScript"></div>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>関数</th><th>説明</th></tr></thead>
+              <tbody>
+                <tr><td><code>Kiyora.quote({ service, date, hours, plan })</code></td><td>1件の見積り（オファー）を返す。<code>date</code>は必須</td></tr>
+                <tr><td><code>Kiyora.compareServices({ date, hours, plan })</code></td><td>同じ日付で、全サービスの見積りを配列で返す</td></tr>
+                <tr><td><code>Kiyora.compareDates({ service, from, days, hours, plan })</code></td><td>同じサービスで、<code>from</code>から<code>days</code>日ぶんの見積りを返す</td></tr>
+                <tr><td><code>Kiyora.cheapestDays({ service, from, days, … }, n)</code></td><td>予約できる日のうち、安い順に<code>n</code>件</td></tr>
+                <tr><td><code>Kiyora.services</code> / <code>.categories</code> / <code>.plans</code></td><td>サービス・カテゴリ・プランの定義</td></tr>
+                <tr><td><code>Kiyora.bookingUrl({ … })</code></td><td>予約ページへのURLを作る</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 5 -->
+        <section id="fetch" class="doc">
+          <h2>B. fetchで取得する</h2>
+          <p><code>offers.json</code> には「サービス × 日付」の見積りがまとめて入っています。必要なものを絞り込んで使います。</p>
+          <div id="code-fetch" class="code" data-lang="JavaScript"></div>
+          <p class="note"><code>offers.json</code> は「各サービスの標準時間・単発プラン」で計算済みです。時間やプランを変えたいときは、A のライブラリか <code>rules.json</code> の計算式を使ってください。</p>
+        </section>
+
+        <!-- 6 -->
+        <section id="deeplink" class="doc">
+          <h2>C. 予約リンク</h2>
+          <p>比較結果の「公式サイトで予約」には、次の形式のURLを使います。選んだ条件がそのまま予約ページに引き継がれます。</p>
+          <div id="code-link" class="code" data-lang="URL"></div>
+          <div class="table-wrap">
+            <table class="doc-table">
+              <thead><tr><th>パラメータ</th><th>例</th><th>説明</th></tr></thead>
+              <tbody>
+                <tr><td><code>service</code></td><td><code>waterworks</code></td><td>サービスID（<code>services.json</code>の<code>id</code>）</td></tr>
+                <tr><td><code>date</code></td><td><code>2026-12-20</code></td><td>利用日</td></tr>
+                <tr><td><code>hours</code></td><td><code>3</code></td><td>利用時間</td></tr>
+                <tr><td><code>plan</code></td><td><code>spot</code></td><td>プラン（<code>spot</code> / <code>regular</code>）</td></tr>
+                <tr><td><code>ref</code></td><td><code>hikaku-navi</code></td><td>任意。比較サイト名。予約ページに「◯◯から来ました」と表示されます</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><code>search.html</code> も同じパラメータを受け取り、その条件で比較画面を開きます（<code>tab=dates</code>で日付比較から開始）。</p>
+        </section>
+
+        <!-- 7 -->
+        <section id="playground" class="doc">
+          <h2>ライブデモ</h2>
+          <p>条件を変えると、このサイトが返すオファー（JSON）と、比較サイトでの見え方のイメージが確認できます。</p>
+          <form class="control-panel control-panel--tight" id="pg-form" autocomplete="off">
+            <label class="field"><span>サービス</span><select id="pg-service"></select></label>
+            <label class="field"><span>ご利用日</span><input type="date" id="pg-date"></label>
+            <label class="field"><span>時間</span><select id="pg-hours"></select></label>
+            <label class="field"><span>プラン</span><select id="pg-plan"></select></label>
+          </form>
+
+          <div class="pg-grid">
+            <div>
+              <h3 class="pg-title">比較サイトでの見え方（イメージ）</h3>
+              <div class="table-wrap">
+                <table class="doc-table compare-table" id="pg-compare">
+                  <thead><tr><th>サイト</th><th>合計（税込）</th><th>状況</th><th></th></tr></thead>
+                  <tbody></tbody>
+                </table>
+              </div>
+              <p class="note" id="pg-note"></p>
+            </div>
+            <div>
+              <h3 class="pg-title">Kiyora が返すオファー（JSON）</h3>
+              <div class="code code--live" id="code-live" data-lang="JSON"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8 -->
+        <section id="compare-code" class="doc">
+          <h2>比較サイトの作り方（例）</h2>
+          <p>クラスの各サイトで<b>同じ最小フォーマット</b>に揃えておくと、比較サイトが並べやすくなります。おすすめは次の項目です。</p>
+          <ul class="check-list check-list--plain">
+            <li><code>provider</code>・<code>providerName</code>：サイトの識別子と表示名</li>
+            <li><code>category</code>：<code>cleaning / cooking / laundry / organizing / special</code> のいずれか</li>
+            <li><code>date</code>（YYYY-MM-DD）・<code>hours</code></li>
+            <li><code>total</code>（税込・円）・<code>available</code>（真偽値）・<code>url</code></li>
+          </ul>
+          <div id="code-compare" class="code" data-lang="JavaScript"></div>
+        </section>
+
+        <!-- 9 -->
+        <section id="notes" class="doc">
+          <h2>注意とヒント</h2>
+          <ul class="check-list check-list--plain">
+            <li><b>ローカルで試すとき</b>：<code>file://</code> では <code>fetch</code> が動きません。プロジェクトのフォルダで <code>python3 -m http.server 8000</code> などを起動して <code>http://localhost:8000</code> を開いてください（ライブラリ方式は<code>file://</code>でも動きます）。</li>
+            <li><b>データの更新</b>：日付に依存するデータなので、<code>node scripts/build-api.mjs</code> で再生成できます（GitHub Actions で毎日自動更新も可能。READMEを参照）。</li>
+            <li><b>早割・直前料金</b>：ライブラリは「今日（日本時間）」を基準に計算します。<code>offers.json</code> は生成した日を基準にしています。</li>
+            <li><b>架空データです</b>：料金・空き状況・口コミはすべてダミーです。実在のサービスとは関係ありません。</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <p class="brand-name">Kiyora <span>家事サポート</span></p>
+        <p>暮らしに、ひなたの余白を。</p>
+      </div>
+      <nav class="footer-nav" aria-label="フッターメニュー">
+        <a href="index.html#services">サービス</a>
+        <a href="search.html">料金を比べる</a>
+        <a href="developers.html">他サイト連携ガイド</a>
+        <a href="api/v1/services.json">API（JSON）</a>
+      </nav>
+    </div>
+    <div class="container footer-note">
+      <p>※ このサイトは授業の課題として制作した<strong>架空のサービス</strong>です。実在の企業・団体・サービスとは関係ありません。</p>
+      <p>© <span id="year">2026</span> Kiyora (fictional). For classroom use only.</p>
+    </div>
+  </footer>
+
+  <!-- コード例（{{BASE}} は実行時にこのサイトのURLへ置き換わります） -->
+  <script type="text/plain" id="tpl-sdk">
+<script src="{{BASE}}/assets/js/kiyora-core.js"><\/script>
+<script>
+  // 12/20 に「水まわり集中おそうじ」を3時間頼んだ場合
+  const offer = Kiyora.quote({
+    service: "waterworks",
+    date: "2026-12-20",
+    hours: 3,
+    plan: "spot"          // "spot"（単発）or "regular"（定期）
+  });
+
+  console.log(offer.total);      // 合計（税込）
+  console.log(offer.available);  // 予約できるか
+  console.log(offer.url);        // 予約ページのURL
+
+  // 同じ日付で、全サービスを比べる
+  const all = Kiyora.compareServices({ date: "2026-12-20", hours: 3 });
+
+  // サービスを固定して、今日から28日間の料金を比べる
+  const days = Kiyora.compareDates({ service: "standard", days: 28, hours: 2 });
+  const cheapest = Kiyora.cheapestDays({ service: "standard", days: 60, hours: 2 }, 3);
+<\/script>
+  </script>
+  <script type="text/plain" id="tpl-fetch">
+const BASE = "{{BASE}}";
+
+// サービス一覧
+const services = await fetch(`${BASE}/api/v1/services.json`).then(r => r.json());
+
+// 全サービス×全日付のオファー
+const { offers } = await fetch(`${BASE}/api/v1/offers.json`).then(r => r.json());
+
+// 12/20 の「水まわり集中おそうじ」
+const hit = offers.find(o => o.serviceId === "waterworks" && o.date === "2026-12-20");
+console.log(hit.total, hit.available, hit.url);
+
+// 予約できるオファーだけを、安い順に
+const cheap = offers
+  .filter(o => o.available && o.category === "cleaning")
+  .sort((a, b) => a.total - b.total)
+  .slice(0, 5);
+  </script>
+  <script type="text/plain" id="tpl-link">
+{{BASE}}/book.html?service=waterworks&date=2026-12-20&hours=3&plan=spot&ref=hikaku-navi
+  </script>
+  <script type="text/plain" id="tpl-compare">
+// 各サイトのデータを共通フォーマットにそろえる
+function normalize(offer) {
+  return {
+    provider: offer.provider,
+    providerName: offer.providerName ?? offer.provider,
+    category: offer.category,        // cleaning / cooking / laundry / organizing / special
+    date: offer.date,
+    hours: offer.hours,
+    total: offer.total,              // 税込・円
+    available: offer.available,
+    url: offer.url
+  };
+}
+
+// Kiyora（このサイト）と、クラスの他サイトを並べる
+const KIYORA = "{{BASE}}";
+const OTHER_SITES = [
+  // "https://classmate-a.github.io/their-repo",
+  // "https://classmate-b.github.io/their-repo",
+];
+
+async function loadOffers(base) {
+  const { offers } = await fetch(`${base}/api/v1/offers.json`).then(r => r.json());
+  return offers.map(normalize);
+}
+
+const all = (await Promise.all([KIYORA, ...OTHER_SITES].map(loadOffers))).flat();
+
+// 「12/20・おそうじ」で、予約できるものを安い順に
+const results = all
+  .filter(o => o.date === "2026-12-20" && o.category === "cleaning" && o.available)
+  .sort((a, b) => a.total - b.total);
+  </script>
+
+  <script src="assets/js/kiyora-core.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/developers.js"></script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "kiyora-housework",
+  "version": "1.0.0",
+  "private": true,
+  "description": "授業用の架空の家事代行サービス Kiyora（静的サイト + 比較用JSON API）",
+  "scripts": {
+    "start": "python3 -m http.server 8000",
+    "build:api": "node scripts/build-api.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}
