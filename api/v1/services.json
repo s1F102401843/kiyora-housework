@@ -12,7 +12,7 @@
   "taxIncluded": true,
   "fictional": true,
   "notice": "授業用の架空サービスです。料金・空き状況はすべてダミーデータです。",
-  "generatedAt": "2026-12-02T06:10:54.513Z",
+  "generatedAt": "2026-12-03T19:26:07.394Z",
   "categories": {
     "cleaning": "おそうじ",
     "cooking": "お料理",
@@ -55,7 +55,7 @@
         "はじめてさん向け"
       ],
       "unit": "hour",
-      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=standard"
+      "url": "https://s1f102401843.github.io/kiyora-housework/search.html?service=standard"
     },
     {
       "id": "waterworks",
@@ -76,7 +76,7 @@
         "リピート率No.1"
       ],
       "unit": "hour",
-      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=waterworks"
+      "url": "https://s1f102401843.github.io/kiyora-housework/search.html?service=waterworks"
     },
     {
       "id": "cooking",
@@ -97,7 +97,7 @@
         "食材費は別途"
       ],
       "unit": "hour",
-      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=cooking"
+      "url": "https://s1f102401843.github.io/kiyora-housework/search.html?service=cooking"
     },
     {
       "id": "laundry",
@@ -118,7 +118,7 @@
         "おうち時間を増やす"
       ],
       "unit": "hour",
-      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=laundry"
+      "url": "https://s1f102401843.github.io/kiyora-housework/search.html?service=laundry"
     },
     {
       "id": "organize",
@@ -139,7 +139,7 @@
         "3時間〜"
       ],
       "unit": "hour",
-      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=organize"
+      "url": "https://s1f102401843.github.io/kiyora-housework/search.html?service=organize"
     },
     {
       "id": "yearend",
@@ -161,7 +161,7 @@
         "2名体制"
       ],
       "unit": "hour",
-      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=yearend"
+      "url": "https://s1f102401843.github.io/kiyora-housework/search.html?service=yearend"
     },
     {
       "id": "moveout",
@@ -182,7 +182,7 @@
         "4時間〜"
       ],
       "unit": "hour",
-      "url": "https://YOUR-ACCOUNT.github.io/YOUR-REPO/search.html?service=moveout"
+      "url": "https://s1f102401843.github.io/kiyora-housework/search.html?service=moveout"
     }
   ]
 }
