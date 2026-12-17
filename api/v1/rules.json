@@ -12,7 +12,7 @@
   "taxIncluded": true,
   "fictional": true,
   "notice": "授業用の架空サービスです。料金・空き状況はすべてダミーデータです。",
-  "generatedAt": "2026-12-16T23:53:37.275Z",
+  "generatedAt": "2026-12-17T21:55:13.809Z",
   "formula": "total = baseAmount + Σ round(baseAmount × adjustment.rate)   (baseAmount = hourlyPrice × hours)",
   "rules": [
     {
